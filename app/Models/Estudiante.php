@@ -2,12 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-
-class Estudiante extends Model
-
+class Estudiante extends User
 {
-    use HasFactory;
-    protected $fillable = ['nombre', 'apellido', 'dni', 'fecha_nacimiento', 'foto_perfil'];
+    protected $table = 'users';
+
+    protected $fillable = ['nombre', 'apellido', 'dni', 'fecha_nacimiento', 'foto_perfil', 'email', 'password', 'career_id', 'tutor_id'];
 }

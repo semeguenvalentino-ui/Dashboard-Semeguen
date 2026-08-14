@@ -13,11 +13,16 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('nombre');
+            $table->string('apellido');
+            $table->string('dni')->unique();
+            $table->date('fecha_nacimiento');
+            $table->string('foto_perfil')->nullable();
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->rememberToken();
+            // Claves foráneas hacia Career y Tutor
+            $table->foreignId('career_id')->nullable()->constrained('careers')->onDelete('cascade');
+            $table->foreignId('tutor_id')->nullable()->constrained('tutors')->onDelete('cascade');
             $table->timestamps();
         });
 
