@@ -24,10 +24,10 @@
 </div>
 
 <div class="bg-white border border-[#e3e3e0] rounded-2xl shadow-sm overflow-hidden">
-    <table class="w-full text-left border-collapse">
+    <table class="w-full text-left border-collapse" id="tablaEstudiantes">
         <thead>
             <tr class="bg-gray-50/50 border-b border-[#e3e3e0]">
-                <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">Perfil</th>
+                <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">ID</th>
                 <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">Nombre Completo</th>
                 <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">DNI</th>
                 <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500 text-right">Acciones</th>
@@ -104,9 +104,35 @@
 
 @endsection
 
-{{-- Inyectar estilos o scripts específicos solo para esta vista sin recargar en otras --}}
 @push('scripts')
-    <script>
-        console.log('Script de la vista de usuarios cargado dinámicamente.');
-    </script>
+<script>
+    $(document).ready(function() {
+        // Confirmar que jQuery carga correctamente
+        console.log("jQuery listo!");
+
+        // Activar DataTables en la tabla con el ID correspondiente
+        $('#tablaEstudiantes').DataTable({
+            "language": {
+                "lengthMenu": "Mostrar " + 
+                    '<select class="custom-select custom-select-sm form-control form-control-sm">' +
+                    '<option value="5">5</option>' +
+                    '<option value="10">10</option>' +
+                    '<option value="-1">Todos</option>' +
+                    '</select>' + " registros",
+                "zeroRecords": "No se encontraron resultados",
+                "info": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "infoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "infoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sSearch": "Buscar:",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "sProcessing": "Procesando...",
+            }
+        });
+    });
+</script>
 @endpush
